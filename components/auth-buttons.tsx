@@ -20,27 +20,6 @@ export function AuthButtons() {
     return <div className="w-20 h-8" />;
   }
 
-  if (user) {
-    const handleLogout = async () => {
-      await supabase.auth.signOut();
-      router.push("/");
-      router.refresh();
-    };
-
-    return (
-      <>
-        <NavigationMenuItem>
-          <span className={navigationMenuTriggerStyle()}>{user.email}</span>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <Button onClick={handleLogout} variant="outline">
-            Logout
-          </Button>
-        </NavigationMenuItem>
-      </>
-    );
-  }
-
   return (
     <>
       <NavigationMenuItem>

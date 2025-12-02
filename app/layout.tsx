@@ -15,6 +15,7 @@ import Link from "next/link";
 import { AuthButtons } from "@/components/auth-buttons";
 import { getUser } from "@/utils/auth";
 import { AuthProvider } from "@/components/AuthProvider";
+import { Navbar } from "@/components/ui/shadcn-io/navbar-05";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -43,31 +44,7 @@ export default async function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <AuthProvider initialUser={user}>
-          <header className=" py-2 max-w-3xl mx-auto">
-            <NavigationMenu className="flex items-center justify-between max-w-full">
-              <NavigationMenuList>
-                <NavigationMenuItem>
-                  <NavigationMenuLink
-                    asChild
-                    className={navigationMenuTriggerStyle()}
-                  >
-                    <Link href="/">Home</Link>
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-                <NavigationMenuItem>
-                  <NavigationMenuLink
-                    asChild
-                    className={navigationMenuTriggerStyle()}
-                  >
-                    <Link href="/about">About</Link>
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              </NavigationMenuList>
-              <NavigationMenuList className="flex items-center space-between gap-4">
-                <AuthButtons />
-              </NavigationMenuList>
-            </NavigationMenu>
-          </header>
+          <Navbar />
           {children}
         </AuthProvider>
       </body>
