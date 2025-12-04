@@ -13,8 +13,18 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { useSearchParams } from "next/navigation";
 
+const formInitialState = {
+  email: "",
+  errors: {
+    form: [],
+    password: [],
+    confirmPassword: [],
+    email: [],
+  },
+};
+
 export default function LoginPage() {
-  const [state, formAction] = useActionState(login, { error: "" });
+  const [state, formAction] = useActionState(login, formInitialState);
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirect") || "/dashboard";
 
@@ -30,16 +40,30 @@ export default function LoginPage() {
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="email">Email:</FieldLabel>
-                <Input id="email" name="email" type="email" required />
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  defaultValue={state.email?.toString()}
+                />
+                {state.errors.email?.length ? (
+                  <FieldError>{state?.errors.email}</FieldError>
+                ) : null}
               </Field>
               <Field>
                 <FieldLabel htmlFor="password">Password:</FieldLabel>
                 <Input id="password" name="password" type="password" required />
+                {state.errors.password?.length ? (
+                  <FieldError>{state?.errors.password}</FieldError>
+                ) : null}
               </Field>
               <Field>
                 <Button type="submit">Log in</Button>
+                {state.errors.form?.length ? (
+                  <FieldError>{state?.errors.form}</FieldError>
+                ) : null}
               </Field>
-              <FieldError>{state?.error}</FieldError>
             </FieldGroup>
           </form>
         </CardContent>

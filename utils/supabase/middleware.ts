@@ -14,28 +14,27 @@ export async function updateSession(request: NextRequest) {
         },
         setAll(cookiesToSet) {
           cookiesToSet.forEach(({ name, value, options }) =>
-            request.cookies.set(name, value)
+            request.cookies.set(name, value),
           );
           supabaseResponse = NextResponse.next({
             request,
           });
           cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options)
+            supabaseResponse.cookies.set(name, value, options),
           );
         },
       },
-    }
+    },
   );
   // refreshing the auth token
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  console.log("WTF");
   const pathname = request.nextUrl.pathname;
   const PROTECTED_ROUTES = ["/dashboard"];
 
   const isProtected = PROTECTED_ROUTES.some((path) =>
-    pathname.startsWith(path)
+    pathname.startsWith(path),
   );
 
   if (isProtected && !user) {

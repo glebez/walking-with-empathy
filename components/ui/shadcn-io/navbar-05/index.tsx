@@ -3,12 +3,7 @@
 import * as React from "react";
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
-import {
-  BellIcon,
-  HelpCircleIcon,
-  UserIcon,
-  ChevronDownIcon,
-} from "lucide-react";
+import { BellIcon, HelpCircleIcon, ChevronDownIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -212,9 +207,11 @@ const USER_MENU_ITEM_IDS = {
 type UserMenuItemId =
   (typeof USER_MENU_ITEM_IDS)[keyof typeof USER_MENU_ITEM_IDS];
 
+const DEFAULT_USER_NAME = "Anonymous";
+
 // User Menu Component
 const UserMenu = ({
-  userName = "Anonymous",
+  userName = DEFAULT_USER_NAME,
   userEmail = "john@example.com",
   userAvatar,
   onItemClick,
@@ -232,7 +229,14 @@ const UserMenu = ({
       >
         <Avatar className="h-7 w-7">
           <AvatarImage src={userAvatar} alt={userName} />
-          <AvatarFallback className="text-xs">?</AvatarFallback>
+          <AvatarFallback className="text-xs">
+            {userName === DEFAULT_USER_NAME
+              ? "?"
+              : userName
+                .split(" ")
+                .map((namePart) => namePart[0]?.toUpperCase())
+                .join("")}
+          </AvatarFallback>
         </Avatar>
         <ChevronDownIcon className="h-3 w-3 ml-1" />
         <span className="sr-only">User menu</span>
@@ -285,6 +289,39 @@ const navigationLinks: NavbarNavItem[] = [
   { href: "#", label: "About" },
 ];
 
+const walkerNavigationLinks: NavbarNavItem[] = [
+  {
+    href: "/",
+    label: "Home",
+  },
+  {
+    href: "/walks/list",
+    label: "Find a pet to walk",
+  },
+];
+
+const ownerNavigationLinks: NavbarNavItem[] = [
+  {
+    href: "/",
+    label: "Home",
+  },
+  {
+    href: "/walkers",
+    label: "Find walkers",
+  },
+  {
+    href: "/walks/new",
+    label: "Post a walk requests",
+  },
+];
+
+const getUserName = (profile: any) => {
+  const { first_name, last_name } = profile;
+  const userName = [first_name, last_name].filter(Boolean).join(" ");
+
+  return userName || DEFAULT_USER_NAME;
+};
+
 export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
   (
     {
@@ -300,7 +337,7 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
     const [isMobile, setIsMobile] = useState(false);
     const containerRef = useRef<HTMLElement>(null);
     const supabase = createClient();
-    const { user, isLoading } = useAuth();
+    const { user, isLoading, profile } = useAuth();
     const router = useRouter();
 
     const handleLogout = async () => {
@@ -435,9 +472,9 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
             {/* User menu */}
             {user ? (
               <UserMenu
-                userName={user.user_metadata.name}
+                userName={getUserName(profile)}
                 userEmail={user.email}
-                userAvatar={user.user_metadata.avatar_url}
+                userAvatar={profile?.avatar_url}
                 onItemClick={onUserItemClick}
               />
             ) : (
